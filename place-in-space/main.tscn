@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cnftq8wcqj0pr"]
+
+[ext_resource type="Script" uid="uid://1wdpmsiukqpf" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dji223gp0ryiw" path="res://xr/xr_origin_3d.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dgh0fipts6jjv" path="res://kenney_city-kit-industrial_2.0/Models/GLB format/building-o.glb" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://canxirnraughu" path="res://kenney_city-kit-industrial_2.0/Models/GLB format/building-g.glb" id="4_7mycd"]
+[ext_resource type="PackedScene" uid="uid://bywkocir0x0oo" path="res://kenney_car-kit/Models/GLB format/truck.glb" id="5_272bh"]
+[ext_resource type="PackedScene" uid="uid://q1sccpeadnhd" path="res://kenney_car-kit/Models/GLB format/ambulance.glb" id="6_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://bf82xtp7xr40c" path="res://kenney_car-kit/Models/GLB format/delivery.glb" id="7_yaehf"]
+[ext_resource type="PackedScene" uid="uid://bsbry16q7jpfm" path="res://kenney_car-kit/Models/GLB format/firetruck.glb" id="8_074og"]
+[ext_resource type="PackedScene" uid="uid://bf6aglkf8jcjf" path="res://kenney_car-kit/Models/GLB format/garbage-truck.glb" id="9_cegan"]
+[ext_resource type="PackedScene" uid="uid://c02rbh26b1i58" path="res://kenney_car-kit/Models/GLB format/hatchback-sports.glb" id="10_82xsv"]
+[ext_resource type="PackedScene" uid="uid://dyup0evxdf53e" path="res://kenney_car-kit/Models/GLB format/police.glb" id="11_getpj"]
+[ext_resource type="PackedScene" uid="uid://bugsyran3wquv" path="res://kenney_car-kit/Models/GLB format/race-future.glb" id="12_ryguw"]
+[ext_resource type="PackedScene" uid="uid://34tkltbsy2ja" path="res://kenney_car-kit/Models/GLB format/race.glb" id="13_d13ii"]
+[ext_resource type="PackedScene" uid="uid://f2fbd3qu00bf" path="res://kenney_car-kit/Models/GLB format/sedan-sports.glb" id="14_1u8w0"]
+[ext_resource type="PackedScene" uid="uid://cccmcw8tlae46" path="res://kenney_car-kit/Models/GLB format/sedan.glb" id="15_0odxb"]
+[ext_resource type="PackedScene" uid="uid://jbh6ab00cw45" path="res://kenney_car-kit/Models/GLB format/suv-luxury.glb" id="16_lswn8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g8nr5"]
+albedo_color = Color(0.4672184, 0.54610753, 0.42633134, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_muuv5"]
+size = Vector2(500, 500)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
+sky_top_color = Color(0.20313191, 0.47826874, 0.64126503, 1)
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ig7tw"]
+sky_material = SubResource("ProceduralSkyMaterial_7dm0k")
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+background_mode = 2
+sky = SubResource("Sky_ig7tw")
+glow_enabled = true
+
+[node name="Main" type="Node3D" unique_id=1921596339]
+script = ExtResource("1_0xm2m")
+
+[node name="Content" type="Node3D" parent="." unique_id=183214247]
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1520562312]
+material_override = SubResource("StandardMaterial3D_g8nr5")
+mesh = SubResource("PlaneMesh_muuv5")
+
+[node name="XROrigin3D" parent="." unique_id=379581931 instance=ExtResource("1_ig7tw")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=333011915]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1118208052]
+environment = SubResource("Environment_0xm2m")
+
+[node name="building-o2" parent="." unique_id=1474870058 instance=ExtResource("3_lquwl")]
+transform = Transform3D(1.0352763, 0, -3.8637033, 0, 4, 0, 3.8637033, 0, 1.0352763, -11.19639, -5.9604645e-08, -1.4785175)
+
+[node name="building-g2" parent="." unique_id=1029822440 instance=ExtResource("4_7mycd")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -7.823447, 0, -11.111144)
+
+[node name="truck" parent="." unique_id=2089559650 instance=ExtResource("5_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7339959, 0, -3.269023)
+
+[node name="ambulance" parent="." unique_id=1045726883 instance=ExtResource("6_2cqfq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -3)
+
+[node name="delivery" parent="." unique_id=840755047 instance=ExtResource("7_yaehf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 6)
+
+[node name="firetruck" parent="." unique_id=82466178 instance=ExtResource("8_074og")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -18)
+
+[node name="garbage-truck" parent="." unique_id=543843814 instance=ExtResource("9_cegan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 3)
+
+[node name="hatchback-sports" parent="." unique_id=1480581441 instance=ExtResource("10_82xsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 4)
+
+[node name="police" parent="." unique_id=1265908837 instance=ExtResource("11_getpj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+
+[node name="race-future" parent="." unique_id=294519375 instance=ExtResource("12_ryguw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+
+[node name="race" parent="." unique_id=657372630 instance=ExtResource("13_d13ii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 6)
+
+[node name="sedan-sports" parent="." unique_id=1855363685 instance=ExtResource("14_1u8w0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -7)
+
+[node name="sedan" parent="." unique_id=1503347372 instance=ExtResource("15_0odxb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 1)
+
+[node name="suv-luxury" parent="." unique_id=2137916564 instance=ExtResource("16_lswn8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 5)
