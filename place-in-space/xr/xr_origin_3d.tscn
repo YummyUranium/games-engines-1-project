@@ -4,10 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://bq86r4yll8po" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_fullglove_low.tscn" id="2_m43ut"]
 [ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="3_56s3g"]
 [ext_resource type="PackedScene" uid="uid://xqimcf20s2jp" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_fullglove_low.tscn" id="3_ovuor"]
+[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="4_d1eec"]
 [ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="5_5fdrb"]
+[ext_resource type="PackedScene" uid="uid://16hbiyk621k6" path="res://menu/game_menu.tscn" id="5_5ixv4"]
 [ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="6_5fdrb"]
 [ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="6_a8ukf"]
-[ext_resource type="Script" uid="uid://ck4yn3hxuobj7" path="res://addons/godot-xr-tools/player/player_body.gd" id="7_d1eec"]
 
 [node name="XROrigin3D" type="XROrigin3D" unique_id=379581931]
 
@@ -17,6 +18,15 @@ script = ExtResource("1_87mol")
 
 [node name="AudioListener3D" type="AudioListener3D" parent="XRCamera3D" unique_id=1243019885]
 current = true
+
+[node name="MainMenu" parent="XRCamera3D" unique_id=1107298795 instance=ExtResource("4_d1eec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.4000325)
+screen_size = Vector2(0.75, 0.5)
+scene = ExtResource("5_5ixv4")
+viewport_size = Vector2(1280, 740)
+transparent = 1
+unshaded = true
+scene_properties_keys = PackedStringArray()
 
 [node name="LeftHand" type="XRController3D" parent="." unique_id=243511797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5354395, 0.1)
@@ -34,15 +44,9 @@ tracker = &"right_hand"
 [node name="RightHand" parent="RightHand" unique_id=537269716 instance=ExtResource("3_ovuor")]
 
 [node name="MovementTurn" parent="RightHand" unique_id=1016553625 instance=ExtResource("5_5fdrb")]
-turn_mode = 1
-step_turn_angle = 45.0
+turn_mode = 2
 
 [node name="FunctionPointer" parent="RightHand" unique_id=20440320 instance=ExtResource("6_5fdrb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
 
-[node name="PlayerBody" type="CharacterBody3D" parent="." unique_id=1169094265 groups=["player_body"] instance=ExtResource("6_a8ukf")]
-process_priority = -100
-process_physics_priority = -100
-collision_layer = 524288
-collision_mask = 1023
-script = ExtResource("7_d1eec")
+[node name="PlayerBody" parent="." unique_id=1169094265 instance=ExtResource("6_a8ukf")]
