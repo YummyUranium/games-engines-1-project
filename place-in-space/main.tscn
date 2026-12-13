@@ -21,7 +21,6 @@
 [ext_resource type="Script" uid="uid://cph7euje06kel" path="res://addons/road-generator/nodes/road_container.gd" id="18_d13ii"]
 [ext_resource type="Script" uid="uid://difs1qg4mpcpw" path="res://addons/road-generator/nodes/road_point.gd" id="19_1u8w0"]
 [ext_resource type="PackedScene" uid="uid://dfggtpn3gyrn0" path="res://addons/road-generator/custom_containers/3way_2x2.tscn" id="20_0odxb"]
-[ext_resource type="Material" uid="uid://dpashsuk5lr4x" path="res://addons/road-generator/resources/road_texture.material" id="21_lswn8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g8nr5"]
 albedo_color = Color(0.4672184, 0.54610753, 0.42633134, 1)
@@ -51,7 +50,7 @@ script = ExtResource("1_0xm2m")
 transform = Transform3D(1.0352763, 0, -3.8637033, 0, 4, 0, 3.8637033, 0, 1.0352763, -11.19639, -5.9604645e-08, -1.4785175)
 
 [node name="building-g2" parent="Content" unique_id=1029822440 instance=ExtResource("4_7mycd")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -7.823447, 0, -11.111144)
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -82.91467, -1.9073486e-06, 3.9457273)
 
 [node name="truck" parent="Content" unique_id=2089559650 instance=ExtResource("5_272bh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7339959, 0, -3.269023)
@@ -63,7 +62,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 6)
 
 [node name="firetruck" parent="Content" unique_id=82466178 instance=ExtResource("8_074og")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -18)
+transform = Transform3D(0.97389007, 0, 0.22702019, 0, 1, 0, -0.22702019, 0, 0.97389007, -93.86434, 0, 3.685925)
 
 [node name="garbage-truck" parent="Content" unique_id=543843814 instance=ExtResource("9_cegan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 3)
@@ -99,11 +98,11 @@ metadata/_custom_type_script = "uid://bxp3i4cnonh8y"
 [node name="Road_001" type="Node3D" parent="Content/RoadManager" unique_id=1624645409]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8773327, 0.029733658, -18.414276)
 script = ExtResource("18_d13ii")
-edge_containers = Array[NodePath]([NodePath(""), NodePath(""), NodePath("../3way_2x2"), NodePath(""), NodePath(""), NodePath("")])
-edge_rp_targets = Array[NodePath]([NodePath(""), NodePath(""), NodePath("RP_002"), NodePath(""), NodePath(""), NodePath("")])
-edge_rp_target_dirs = Array[int]([-1, -1, 0, -1, -1, -1])
-edge_rp_locals = Array[NodePath]([NodePath("RP_001"), NodePath("RP_001"), NodePath("RP_003"), NodePath("RP_009"), NodePath("RP_010"), NodePath("RP_010")])
-edge_rp_local_dirs = Array[int]([0, 1, 0, 1, 0, 1])
+edge_containers = Array[NodePath]([NodePath(""), NodePath(""), NodePath("../3way_2x2"), NodePath("../3way_2x2")])
+edge_rp_targets = Array[NodePath]([NodePath(""), NodePath(""), NodePath("RP_002"), NodePath("RP_001")])
+edge_rp_target_dirs = Array[int]([-1, -1, 0, 1])
+edge_rp_locals = Array[NodePath]([NodePath("RP_001"), NodePath("RP_001"), NodePath("RP_003"), NodePath("RP_010")])
+edge_rp_local_dirs = Array[int]([0, 1, 0, 0])
 
 [node name="RP_001" type="Node3D" parent="Content/RoadManager/Road_001" unique_id=1525001864]
 transform = Transform3D(-0.06748578, -2.8542875e-08, 0.99772024, 0, 1, 2.8608094e-08, -0.99772024, 1.9306394e-09, -0.06748578, 0, 0.25, 0)
@@ -172,26 +171,29 @@ next_mag = 41.745724
 prior_pt_init = NodePath("../RP_004")
 
 [node name="RP_009" type="Node3D" parent="Content/RoadManager/Road_001" unique_id=632768030]
-transform = Transform3D(-0.22602448, -7.492419e-17, 0.97412163, -1.0959617e-15, 1, -1.773803e-16, -0.97412163, -1.1076923e-15, -0.22602448, -109.66058, 0.24999046, -38.669304)
+transform = Transform3D(-0.6429811, -5.688302e-16, 0.7658821, -1.0959617e-15, 1, -1.7738028e-16, -0.7658821, -9.534295e-16, -0.6429811, -105.265236, 0.24999046, -28.761608)
 script = ExtResource("19_1u8w0")
 traffic_dir = Array[int]([2, 2, 1, 1])
 lanes = Array[int]([2, 4, 4, 2])
 prior_mag = 19.910435
 next_mag = 19.910435
+prior_pt_init = NodePath("../RP_010")
 next_pt_init = NodePath("../RP_008")
 
-[node name="3way_2x2" type="Node3D" parent="Content/RoadManager" unique_id=1696444264 node_paths=PackedStringArray("material_top_meshes") instance=ExtResource("20_0odxb")]
+[node name="RP_010" type="Node3D" parent="Content/RoadManager/Road_001" unique_id=1663701213]
+transform = Transform3D(0.97906697, -7.492416e-17, 0.20353861, -1.5210234e-16, 1, 1.0997547e-15, -0.20353861, -1.1076921e-15, 0.97906697, -98.75638, 0.2499981, 52.599236)
+script = ExtResource("19_1u8w0")
+traffic_dir = Array[int]([2, 2, 1, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 8.0
+next_mag = 8.0
+prior_pt_init = NodePath("../RP_009")
+
+[node name="3way_2x2" parent="Content/RoadManager" unique_id=1696444264 instance=ExtResource("20_0odxb")]
 transform = Transform3D(0.97906697, -7.492416e-17, 0.20353861, -1.5210234e-16, 1, 1.0997547e-15, -0.20353861, -1.1076921e-15, 0.97906697, -89.62243, 0.27973175, 49.85003)
-script = ExtResource("18_d13ii")
-create_geo = false
-material_resource = ExtResource("21_lswn8")
-material_top_meshes = [NodePath("3way_2x3/3way_2x2")]
-use_lowpoly_preview = true
-edge_containers = Array[NodePath]([NodePath(""), NodePath("../Road_001"), NodePath("")])
-edge_rp_targets = Array[NodePath]([NodePath(""), NodePath("RP_003"), NodePath("")])
-edge_rp_target_dirs = Array[int]([-1, 0, -1])
-edge_rp_locals = Array[NodePath]([NodePath("RP_001"), NodePath("RP_002"), NodePath("RP_003")])
-edge_rp_local_dirs = Array[int]([1, 0, 1])
+edge_containers = Array[NodePath]([NodePath("../Road_001"), NodePath("../Road_001"), NodePath("")])
+edge_rp_targets = Array[NodePath]([NodePath("RP_010"), NodePath("RP_003"), NodePath("")])
+edge_rp_target_dirs = Array[int]([0, 0, -1])
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1520562312]
 material_override = SubResource("StandardMaterial3D_g8nr5")
