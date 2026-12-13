@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="3_56s3g"]
 [ext_resource type="PackedScene" uid="uid://xqimcf20s2jp" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_fullglove_low.tscn" id="3_ovuor"]
 [ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="5_5fdrb"]
+[ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="6_5fdrb"]
 [ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="6_a8ukf"]
 [ext_resource type="Script" uid="uid://ck4yn3hxuobj7" path="res://addons/godot-xr-tools/player/player_body.gd" id="7_d1eec"]
 
@@ -35,6 +36,9 @@ tracker = &"right_hand"
 [node name="MovementTurn" parent="RightHand" unique_id=1016553625 instance=ExtResource("5_5fdrb")]
 turn_mode = 1
 step_turn_angle = 45.0
+
+[node name="FunctionPointer" parent="RightHand" unique_id=20440320 instance=ExtResource("6_5fdrb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
 
 [node name="PlayerBody" type="CharacterBody3D" parent="." unique_id=1169094265 groups=["player_body"] instance=ExtResource("6_a8ukf")]
 process_priority = -100
