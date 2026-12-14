@@ -6,10 +6,21 @@
 [ext_resource type="PackedScene" uid="uid://xqimcf20s2jp" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_fullglove_low.tscn" id="3_ovuor"]
 [ext_resource type="PackedScene" uid="uid://bmeq5sxu75vds" path="res://menu/tooltip.tscn" id="4_5ixv4"]
 [ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="4_d1eec"]
+[ext_resource type="Material" uid="uid://bs6xhlcofp1wk" path="res://menu/menu.tres" id="4_ooo6w"]
 [ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="5_5fdrb"]
 [ext_resource type="PackedScene" uid="uid://16hbiyk621k6" path="res://menu/game_menu.tscn" id="5_5ixv4"]
 [ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="6_5fdrb"]
 [ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="6_a8ukf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ooo6w"]
+render_priority = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0.69803923, 0.29803923, 0.21176471, 0.8509804)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t1kp8"]
+render_priority = 1
+no_depth_test = true
 
 [node name="XROrigin3D" type="XROrigin3D" unique_id=379581931]
 
@@ -26,16 +37,19 @@ visible = false
 screen_size = Vector2(0.75, 0.5)
 scene = ExtResource("5_5ixv4")
 viewport_size = Vector2(1280, 740)
+material = ExtResource("4_ooo6w")
 transparent = 1
 unshaded = true
 scene_properties_keys = PackedStringArray()
 
-[node name="Viewport2Din3D" parent="XRCamera3D" unique_id=957367611 instance=ExtResource("4_d1eec")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24803987, 0.2522819, -1.0669858)
+[node name="Tooltip" parent="XRCamera3D" unique_id=957367611 instance=ExtResource("4_d1eec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00046005845, 0.29872084, -1.0669858)
 screen_size = Vector2(0.885, 0.145)
 scene = ExtResource("4_5ixv4")
 viewport_size = Vector2(1060, 150)
+material = ExtResource("4_ooo6w")
 transparent = 1
+unshaded = true
 scene_properties_keys = PackedStringArray("tooltip.gd")
 
 [node name="LeftHand" type="XRController3D" parent="." unique_id=243511797]
@@ -58,6 +72,9 @@ turn_mode = 2
 
 [node name="FunctionPointer" parent="RightHand" unique_id=20440320 instance=ExtResource("6_5fdrb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
+distance = 100.0
+laser_material = SubResource("StandardMaterial3D_ooo6w")
+laser_hit_material = SubResource("StandardMaterial3D_t1kp8")
 
 [node name="PlayerBody" parent="." unique_id=1169094265 instance=ExtResource("6_a8ukf")]
 

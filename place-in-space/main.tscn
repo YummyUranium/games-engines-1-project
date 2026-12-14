@@ -50,49 +50,49 @@ script = ExtResource("1_0xm2m")
 [node name="Content" type="Node3D" parent="." unique_id=183214247]
 
 [node name="building-o2" parent="Content" unique_id=1474870058 instance=ExtResource("3_lquwl")]
-transform = Transform3D(1.0352763, 0, -3.8637033, 0, 4, 0, 3.8637033, 0, 1.0352763, -11.19639, -5.9604645e-08, -1.4785175)
+transform = Transform3D(2.5881908, 0, -9.659258, 0, 10, 0, 9.659258, 0, 2.5881908, -11.19639, -5.9604645e-08, -1.4785175)
 
 [node name="building-g2" parent="Content" unique_id=1029822440 instance=ExtResource("4_7mycd")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -82.91467, -1.9073486e-06, 3.9457273)
-
-[node name="truck" parent="Content" unique_id=2089559650 instance=ExtResource("5_272bh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7339959, 0, -3.269023)
-
-[node name="ambulance" parent="Content" unique_id=1045726883 instance=ExtResource("6_2cqfq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -3)
-
-[node name="delivery" parent="Content" unique_id=840755047 instance=ExtResource("7_yaehf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 6)
-
-[node name="firetruck" parent="Content" unique_id=82466178 instance=ExtResource("8_074og")]
-transform = Transform3D(0.97389007, 0, 0.22702019, 0, 1, 0, -0.22702019, 0, 0.97389007, -93.86434, 0, 3.685925)
-
-[node name="garbage-truck" parent="Content" unique_id=543843814 instance=ExtResource("9_cegan")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 3)
-
-[node name="hatchback-sports" parent="Content" unique_id=1480581441 instance=ExtResource("10_82xsv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 4)
-
-[node name="police" parent="Content" unique_id=1265908837 instance=ExtResource("11_getpj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
-
-[node name="race-future" parent="Content" unique_id=294519375 instance=ExtResource("12_ryguw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
-
-[node name="race" parent="Content" unique_id=657372630 instance=ExtResource("13_d13ii")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 6)
-
-[node name="sedan-sports" parent="Content" unique_id=1855363685 instance=ExtResource("14_1u8w0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -7)
-
-[node name="sedan" parent="Content" unique_id=1503347372 instance=ExtResource("15_0odxb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 1)
-
-[node name="suv-luxury" parent="Content" unique_id=2137916564 instance=ExtResource("16_lswn8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 5)
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -84.84165, -9.536743e-07, -26.692795)
 
 [node name="building-i2" parent="Content" unique_id=577751301 instance=ExtResource("17_yaehf")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 14.085536, 9.536743e-07, 1.8391018)
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 14.085536, 9.536743e-07, 1.8391018)
+
+[node name="truck" parent="Content" unique_id=2089559650 instance=ExtResource("5_272bh")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -15.673815, 3.8146973e-06, 37.621143)
+
+[node name="ambulance" parent="Content" unique_id=1045726883 instance=ExtResource("6_2cqfq")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -9.939819, 3.8146973e-06, 37.890167)
+
+[node name="delivery" parent="Content" unique_id=840755047 instance=ExtResource("7_yaehf")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -18.93982, 3.8146973e-06, 46.890167)
+
+[node name="firetruck" parent="Content" unique_id=82466178 instance=ExtResource("8_074og")]
+transform = Transform3D(2.9216702, 0, 0.68106055, 0, 3, 0, -0.68106055, 0, 2.9216702, -98.83477, 3.8146973e-06, 31.365963)
+
+[node name="garbage-truck" parent="Content" unique_id=543843814 instance=ExtResource("9_cegan")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -10.939819, 3.8146973e-06, 43.890167)
+
+[node name="hatchback-sports" parent="Content" unique_id=1480581441 instance=ExtResource("10_82xsv")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -13.939819, 3.8146973e-06, 44.890167)
+
+[node name="police" parent="Content" unique_id=1265908837 instance=ExtResource("11_getpj")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -7.9398193, 3.8146973e-06, 40.890167)
+
+[node name="race-future" parent="Content" unique_id=294519375 instance=ExtResource("12_ryguw")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -16.93982, 3.8146973e-06, 42.890167)
+
+[node name="race" parent="Content" unique_id=657372630 instance=ExtResource("13_d13ii")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -16.93982, 3.8146973e-06, 46.890167)
+
+[node name="sedan-sports" parent="Content" unique_id=1855363685 instance=ExtResource("14_1u8w0")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -6.9398193, 3.8146973e-06, 33.890167)
+
+[node name="sedan" parent="Content" unique_id=1503347372 instance=ExtResource("15_0odxb")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -20.93982, 3.8146973e-06, 41.890167)
+
+[node name="suv-luxury" parent="Content" unique_id=2137916564 instance=ExtResource("16_lswn8")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -25.93982, 3.8146973e-06, 45.890167)
 
 [node name="RoadManager" type="Node3D" parent="Content" unique_id=1494550008]
 script = ExtResource("17_ryguw")
@@ -377,10 +377,12 @@ prior_pt_init = NodePath("../RP_004")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1367136395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5815735, 0, 0)
+metadata/_edit_lock_ = true
 
 [node name="Ground" type="MeshInstance3D" parent="StaticBody3D" unique_id=1520562312]
 material_override = SubResource("StandardMaterial3D_g8nr5")
 mesh = SubResource("PlaneMesh_muuv5")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=82206284]
 transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, 0, 0, 0)

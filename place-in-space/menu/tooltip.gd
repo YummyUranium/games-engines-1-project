@@ -4,7 +4,7 @@ extends CanvasLayer
 @onready var bg: ColorRect = $Background
 @onready var label: Label = $Background/Label
 
-# Called when the node enters the scene tree for the first time.
+# Animates the tooltip slider and then fades out
 func _ready() -> void:
 	var tween = get_tree().create_tween()
 	tween.tween_property(slider, "size", Vector2(0.0, 12.0), 15.0)
