@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bq86r4yll8po" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_fullglove_low.tscn" id="2_m43ut"]
 [ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="3_56s3g"]
 [ext_resource type="PackedScene" uid="uid://xqimcf20s2jp" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_fullglove_low.tscn" id="3_ovuor"]
+[ext_resource type="PackedScene" uid="uid://bmeq5sxu75vds" path="res://menu/tooltip.tscn" id="4_5ixv4"]
 [ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="4_d1eec"]
 [ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="5_5fdrb"]
 [ext_resource type="PackedScene" uid="uid://16hbiyk621k6" path="res://menu/game_menu.tscn" id="5_5ixv4"]
@@ -21,12 +22,21 @@ current = true
 
 [node name="MainMenu" parent="XRCamera3D" unique_id=1107298795 instance=ExtResource("4_d1eec")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.4000325)
+visible = false
 screen_size = Vector2(0.75, 0.5)
 scene = ExtResource("5_5ixv4")
 viewport_size = Vector2(1280, 740)
 transparent = 1
 unshaded = true
 scene_properties_keys = PackedStringArray()
+
+[node name="Viewport2Din3D" parent="XRCamera3D" unique_id=957367611 instance=ExtResource("4_d1eec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24803987, 0.2522819, -1.0669858)
+screen_size = Vector2(0.885, 0.145)
+scene = ExtResource("4_5ixv4")
+viewport_size = Vector2(1060, 150)
+transparent = 1
+scene_properties_keys = PackedStringArray("tooltip.gd")
 
 [node name="LeftHand" type="XRController3D" parent="." unique_id=243511797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5354395, 0.1)
@@ -50,3 +60,5 @@ turn_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
 
 [node name="PlayerBody" parent="." unique_id=1169094265 instance=ExtResource("6_a8ukf")]
+
+[connection signal="button_pressed" from="LeftHand" to="XRCamera3D" method="_on_left_hand_button_pressed"]

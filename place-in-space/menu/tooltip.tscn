@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bmeq5sxu75vds"]
+
+[ext_resource type="Script" uid="uid://bdmcinbyfyhsi" path="res://menu/tooltip.gd" id="1_i2vfg"]
+
+[node name="Tooltip" type="CanvasLayer" unique_id=1806913653]
+script = ExtResource("1_i2vfg")
+
+[node name="Background" type="ColorRect" parent="." unique_id=363455300]
+offset_right = 1051.0
+offset_bottom = 135.0
+color = Color(0.24840015, 0.24840018, 0.24840015, 1)
+
+[node name="Label" type="Label" parent="Background" unique_id=2008933502]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 1036.0
+offset_bottom = 95.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 50
+text = "Press the menu button to open the menu"
+
+[node name="TimerSlider" type="ColorRect" parent="Background" unique_id=1119560380]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 107.0
+offset_right = 1038.0
+offset_bottom = 119.0
+color = Color(0.74138474, 0.7413847, 0.74138457, 1)

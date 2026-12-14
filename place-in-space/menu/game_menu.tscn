@@ -2,6 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bvnf38gfmr4uc" path="res://menu/game_menu.gd" id="1_arj3f"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ooo6w"]
+bg_color = Color(0.20392157, 0.20392157, 0.20392157, 0.84313726)
+border_width_top = 54
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t1kp8"]
+bg_color = Color(0.89760715, 0.4450717, 0.40851697, 1)
+
 [node name="GameMenu" type="CanvasLayer" unique_id=1476278463]
 
 [node name="Control" type="Control" parent="." unique_id=2100768237 node_paths=PackedStringArray("start_btn", "quit_btn")]
@@ -62,6 +69,8 @@ text = "Audio"
 
 [node name="AudioHSlider" type="HSlider" parent="Control/ColorRect/MarginContainer/VBoxContainer/AudioMarginContainer/VBoxContainer" unique_id=2146514780]
 layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_ooo6w")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_t1kp8")
 tick_count = 20
 
 [node name="QuitButton" type="Button" parent="Control/ColorRect/MarginContainer/VBoxContainer" unique_id=828519775]
