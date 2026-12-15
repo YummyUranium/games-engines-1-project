@@ -10,3 +10,9 @@ func _on_left_hand_button_pressed(action_name: String) -> void:
 			menu.hide()
 		else:
 			menu.show()
+
+
+func _on_function_pointer_pointing_event(event: Variant) -> void:
+	print("pointer pointing")
+	print(event.target)
+	pass # Replace with function body.

@@ -72,10 +72,13 @@ turn_mode = 2
 
 [node name="FunctionPointer" parent="RightHand" unique_id=20440320 instance=ExtResource("6_5fdrb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
-distance = 100.0
+distance = 200.0
 laser_material = SubResource("StandardMaterial3D_ooo6w")
 laser_hit_material = SubResource("StandardMaterial3D_t1kp8")
+target_radius = 0.1
+collide_with_areas = true
 
 [node name="PlayerBody" parent="." unique_id=1169094265 instance=ExtResource("6_a8ukf")]
 
 [connection signal="button_pressed" from="LeftHand" to="XRCamera3D" method="_on_left_hand_button_pressed"]
+[connection signal="pointing_event" from="RightHand/FunctionPointer" to="XRCamera3D" method="_on_function_pointer_pointing_event"]
