@@ -81,4 +81,3 @@ collide_with_areas = true
 [node name="PlayerBody" parent="." unique_id=1169094265 instance=ExtResource("6_a8ukf")]
 
 [connection signal="button_pressed" from="LeftHand" to="XRCamera3D" method="_on_left_hand_button_pressed"]
-[connection signal="pointing_event" from="RightHand/FunctionPointer" to="XRCamera3D" method="_on_function_pointer_pointing_event"]
