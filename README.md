@@ -20,3 +20,6 @@ Harder levels include - being a librarian and having to point to a specific book
 How long is a foot, anyway? In this gamemode, you have to eyeball how far various distances are, from inches to meters to yards in front of you, and kilometres and knots on a map.
 ### Map
 The floor is lava, but there is a safe path across! Unfortunately, I forgot to give the collision mesh a colour, so it's invisible. Luckily, you've memorised the path before you set out. The harder the tests get, the bigger the grid.
+
+## Assets used
+Vehicles, Buildings and Food from Kenney (www.kenney.nl). Key from iPoly3D (https://poly.pizza/m/K6h20LmA1U)

@@ -4,7 +4,8 @@ extends XRCamera3D
 @onready var tooltip: XRToolsViewport2DIn3D = $Tooltip
 
 func _ready() -> void:
-	var timer := get_tree().create_timer(15.0)
+	# deletes the tooltip after 16 seconds
+	var timer := get_tree().create_timer(16.0)
 	await timer.timeout
 	tooltip.queue_free()
 

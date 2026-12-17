@@ -25,7 +25,7 @@ func _ready() -> void:
 		vehicle.pointer_event.connect(_on_pointer_event)
 
 func _on_pointer_event(event: XRToolsPointerEvent) -> void:
-	print("pointer pointed at " + str(event.target))
+	print("pointer pointed at " + str(event.target.get_parent()))
 	match event.event_type:
 		XRToolsPointerEvent.Type.ENTERED:
 			_set_glow(event.target, GLOW)
