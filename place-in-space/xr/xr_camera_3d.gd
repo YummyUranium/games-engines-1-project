@@ -1,6 +1,12 @@
 extends XRCamera3D
 
 @onready var menu: XRToolsViewport2DIn3D = $MainMenu
+@onready var tooltip: XRToolsViewport2DIn3D = $Tooltip
+
+func _ready() -> void:
+	var timer := get_tree().create_timer(15.0)
+	await timer.timeout
+	tooltip.queue_free()
 
 func _on_left_hand_button_pressed(action_name: String) -> void:
 	# Toggle main menu

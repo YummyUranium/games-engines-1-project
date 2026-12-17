@@ -14,11 +14,11 @@ color = Color(0.24840015, 0.24840018, 0.24840015, 1)
 layout_mode = 0
 offset_left = 14.0
 offset_top = 14.0
-offset_right = 1036.0
-offset_bottom = 95.0
+offset_right = 1037.0
+offset_bottom = 83.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 50
-text = "Press the menu button to open the menu"
+theme_override_font_sizes/font_size = 47
+text = "Press the menu button (☰) to open the menu"
 
 [node name="TimerSlider" type="ColorRect" parent="Background" unique_id=1119560380]
 layout_mode = 0

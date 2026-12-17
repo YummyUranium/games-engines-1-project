@@ -21,21 +21,20 @@ func _ready() -> void:
 	# loops over ever vehicle and attaches script to connect signal
 	for vehicle in vehicles.find_children("*", "StaticBody3D", true, false):
 		vehicle.set_script(HOVER_VEHICLE_SCRIPT)
+		vehicle.set_collision_layer_value(21, true)
 		vehicle.pointer_event.connect(_on_pointer_event)
 
 func _on_pointer_event(event: XRToolsPointerEvent) -> void:
-	print("pointer pointed")
+	print("pointer pointed at " + str(event.target))
 	match event.event_type:
 		XRToolsPointerEvent.Type.ENTERED:
 			_set_glow(event.target, GLOW)
 		XRToolsPointerEvent.Type.EXITED:
 			_set_glow(event.target, null)
 
-func _set_glow(vehicle: Node3D, m: Material) -> void:
+func _set_glow(vehicle: Node3D, glow_mat: Material) -> void:
 	var root := vehicle.get_parent()
 	var nodes := root.find_children("*", "MeshInstance3D", true, false)
-	nodes.append(root)
-	for n in nodes:
-		if n is MeshInstance3D:
-			print("attempting to glow")
-			n.material_overlay = m
+	for node in nodes:
+		# this sets the material to glow when the pointer enters the area, and stop glowing when it leaves
+		node.material_overlay = glow_mat
