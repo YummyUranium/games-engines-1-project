@@ -43,6 +43,7 @@
 [ext_resource type="Script" uid="uid://bfrlpbsqg5lqr" path="res://addons/godot-xr-tools/objects/pickable.gd" id="39_d2t1y"]
 [ext_resource type="Texture2D" uid="uid://dl6b2jyxlaaqi" path="res://grass03.png" id="39_h8e4i"]
 [ext_resource type="PackedScene" uid="uid://dhfklb36lsnqx" path="res://kenney_food_kit/pizza.glb" id="40_0cp0l"]
+[ext_resource type="PackedScene" uid="uid://cwc6w6v10ly2f" path="res://xr/arrow-rounded.glb" id="44_gngh3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ryguw"]
 size = Vector3(0.84601593, 0.88971233, 1.2749925)
@@ -51,7 +52,7 @@ size = Vector3(0.84601593, 0.88971233, 1.2749925)
 size = Vector3(1.6778736, 1.24318, 1.2749925)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1u8w0"]
-size = Vector3(1.56334, 1.4058878, 1.1879508)
+size = Vector3(0.91430664, 1.4058878, 1.3291016)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h8e4i"]
 size = Vector3(2.0027406, 1.4058878, 1.2911758)
@@ -919,12 +920,19 @@ metadata/_edit_lock_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8872464, 0)
 
 [node name="GameHintLabel" type="Label3D" parent="XROrigin3D" unique_id=1022623236]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2586975, 0.89117813, -1.1568824)
-text = "Open the menu to start the game"
-font_size = 12
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7027257, 0.89117813, -1.041824)
+text = "Open the menu (☰) to start the game"
+font_size = 10
 outline_size = 4
 horizontal_alignment = 0
 autowrap_mode = 3
+width = 200.0
+
+[node name="GuideArrow" type="Node3D" parent="XROrigin3D" unique_id=131343393]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 1.0117207, -0.9162656)
+
+[node name="arrow-rounded2" parent="XROrigin3D/GuideArrow" unique_id=1427161013 instance=ExtResource("44_gngh3")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6788262, -0.7941351, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=333011915]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)

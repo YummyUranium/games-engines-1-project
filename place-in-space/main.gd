@@ -6,6 +6,7 @@ var xr_interface: XRInterface
 @onready var pizza: Node3D = $Interactables/Pizza
 @onready var player_origin: XROrigin3D = $XROrigin3D
 @onready var game_label: Label3D = $XROrigin3D/GameHintLabel
+@onready var arrow: Node3D = $XROrigin3D/GuideArrow
 @onready var glow: Material = preload("res://glow.tres")
 var controller: XRController3D
 var target_car: Node3D
@@ -17,6 +18,7 @@ enum Gamestate { NOT_PLAYING, PLAYING_GET_KEYS, PLAYING_GET_PIZZA, PLAYING_GUESS
 var state: Gamestate = Gamestate.NOT_PLAYING
 
 @export var min_distance: float = 80.0
+var arrow_target: Node3D
 
 # TODO: make the keys and pizza spin
 
@@ -43,16 +45,24 @@ func _ready() -> void:
 	Events.hand_button_pressed.connect(_on_button_pressed)
 	key.picked_up.connect(_on_keys_picked_up)
 	pizza.picked_up.connect(_on_pizza_picked_up)
+	arrow.visible = false
+	arrow_target = key
 
 func _process(delta: float) -> void:
 	key.get_child(0).rotate_y(SPIN_SPEED * delta)
 	pizza.get_child(0).rotate_y(SPIN_SPEED * delta)
+	arrow.look_at(arrow_target.global_position)
 
 func _start_game() -> void:
 	print("game started")
 	game_label.text = "Game started. Get your keys from your car. Remember where your car is!"
+	
 	target_car = get_tree().get_nodes_in_group("vehicles").pick_random()
-	key.global_position = target_car.global_position + Vector3.UP
+	key.global_position = target_car.global_position + Vector3(2, 1, 2)
+	print("key position = " + str(key.global_position))
+	
+	arrow.visible = true
+	
 	state = Gamestate.PLAYING_GET_KEYS
 
 func _on_keys_picked_up(_pickable) -> void:
@@ -61,6 +71,8 @@ func _on_keys_picked_up(_pickable) -> void:
 	
 	print("keys picked up")
 	game_label.text = "Go get the pizza!"
+	
+	arrow_target = pizza
 	
 	key.gravity_scale = 1.0
 	var distance := get_tree().get_nodes_in_group("pizza_spots").filter(
@@ -75,6 +87,8 @@ func _on_pizza_picked_up(_pickable) -> void:
 	
 	print("pizza picked up")
 	game_label.text = "Now pull the right trigger in the direction your car is in"
+	
+	arrow.visible = false
 	state = Gamestate.PLAYING_GUESS_DIRECTION
 
 func _on_button_pressed(button: String) -> void:
@@ -86,7 +100,7 @@ func _on_button_pressed(button: String) -> void:
 	car_direction.y = 0.0
 	
 	_set_glow(target_car, glow)
-	state = Gamestate.PLAYING_ENDING # TODO: end glowing effect gracefully
+	state = Gamestate.PLAYING_ENDING # TODO: end game gracefully
 	_reset_game()
 
 func _reset_game() -> void:
