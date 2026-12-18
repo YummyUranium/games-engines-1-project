@@ -31,7 +31,7 @@ script = ExtResource("1_87mol")
 [node name="AudioListener3D" type="AudioListener3D" parent="XRCamera3D" unique_id=1243019885]
 current = true
 
-[node name="MainMenu" parent="XRCamera3D" unique_id=1107298795 instance=ExtResource("4_d1eec")]
+[node name="MainMenu" parent="XRCamera3D" unique_id=1107298795 groups=["menu_viewport"] instance=ExtResource("4_d1eec")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.4000325)
 visible = false
 screen_size = Vector2(0.75, 0.5)
@@ -61,7 +61,7 @@ tracker = &"left_hand"
 [node name="MovementDirect" parent="LeftHand" unique_id=54531157 instance=ExtResource("3_56s3g")]
 strafe = true
 
-[node name="RightHand" type="XRController3D" parent="." unique_id=761612537]
+[node name="RightHand" type="XRController3D" parent="." unique_id=761612537 groups=["player_hand"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5354395, 0.1)
 tracker = &"right_hand"
 

@@ -2,8 +2,10 @@ extends XRCamera3D
 
 @onready var menu: XRToolsViewport2DIn3D = $MainMenu
 @onready var tooltip: XRToolsViewport2DIn3D = $Tooltip
+@onready var right_hand: XRController3D = $"../RightHand"
 
 func _ready() -> void:
+	right_hand.button_pressed.connect(Events.hand_button_pressed.emit)
 	# deletes the tooltip after 16 seconds
 	var timer := get_tree().create_timer(16.0)
 	await timer.timeout

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://16hbiyk621k6"]
 
 [ext_resource type="Script" uid="uid://bvnf38gfmr4uc" path="res://menu/game_menu.gd" id="1_arj3f"]
+[ext_resource type="Script" uid="uid://chuv8o8kupjqp" path="res://menu/audio.gd" id="2_287j7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ooo6w"]
 bg_color = Color(0.20392157, 0.20392157, 0.20392157, 0.84313726)
@@ -71,7 +72,11 @@ text = "Audio"
 layout_mode = 2
 theme_override_styles/slider = SubResource("StyleBoxFlat_ooo6w")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_t1kp8")
+max_value = 1.0
+step = 0.001
 tick_count = 20
+script = ExtResource("2_287j7")
+bus_name = "Master"
 
 [node name="QuitButton" type="Button" parent="Control/ColorRect/MarginContainer/VBoxContainer" unique_id=828519775]
 layout_mode = 2

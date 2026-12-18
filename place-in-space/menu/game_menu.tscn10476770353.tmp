@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://16hbiyk621k6"]
+
+[ext_resource type="Script" uid="uid://bvnf38gfmr4uc" path="res://menu/game_menu.gd" id="1_arj3f"]
+[ext_resource type="Script" uid="uid://chuv8o8kupjqp" path="res://menu/audio.gd" id="2_287j7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ooo6w"]
+bg_color = Color(0.20392157, 0.20392157, 0.20392157, 0.84313726)
+border_width_top = 54
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t1kp8"]
+bg_color = Color(0.89760715, 0.4450717, 0.40851697, 1)
+
+[node name="GameMenu" type="CanvasLayer" unique_id=1476278463]
+
+[node name="Control" type="Control" parent="." unique_id=2100768237 node_paths=PackedStringArray("start_btn", "quit_btn")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_arj3f")
+start_btn = NodePath("ColorRect/MarginContainer/VBoxContainer/StartButton")
+quit_btn = NodePath("ColorRect/MarginContainer/VBoxContainer/QuitButton")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=145047478]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 740.0
+color = Color(0.41598046, 0.41598043, 0.4159804, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/ColorRect" unique_id=1244651578]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -439.0
+offset_top = -252.0
+offset_right = 439.0
+offset_bottom = 252.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/ColorRect/MarginContainer" unique_id=1097644800]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="StartButton" type="Button" parent="Control/ColorRect/MarginContainer/VBoxContainer" unique_id=1157671174]
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+text = "Start"
+
+[node name="AudioMarginContainer" type="MarginContainer" parent="Control/ColorRect/MarginContainer/VBoxContainer" unique_id=143539759]
+layout_mode = 2
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_bottom = 60
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/ColorRect/MarginContainer/VBoxContainer/AudioMarginContainer" unique_id=1000746096]
+layout_mode = 2
+
+[node name="AudioLabel" type="Label" parent="Control/ColorRect/MarginContainer/VBoxContainer/AudioMarginContainer/VBoxContainer" unique_id=53129328]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 40
+text = "Audio"
+
+[node name="AudioHSlider" type="HSlider" parent="Control/ColorRect/MarginContainer/VBoxContainer/AudioMarginContainer/VBoxContainer" unique_id=2146514780]
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_ooo6w")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_t1kp8")
+max_value = 1.0
+step = 0.001
+tick_count = 20
+script = ExtResource("2_287j7")
+bus_name = "Master"
+
+[node name="QuitButton" type="Button" parent="Control/ColorRect/MarginContainer/VBoxContainer" unique_id=828519775]
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+text = "Quit"
+
+[connection signal="pressed" from="Control/ColorRect/MarginContainer/VBoxContainer/StartButton" to="Control" method="_on_start_button_pressed"]
+[connection signal="pressed" from="Control/ColorRect/MarginContainer/VBoxContainer/QuitButton" to="Control" method="_on_quit_button_pressed"]

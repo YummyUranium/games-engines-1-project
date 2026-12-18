@@ -2,9 +2,23 @@ extends Node3D
 
 var xr_interface: XRInterface
 @onready var vehicles: Node3D = $Content/Vehicles
+@onready var key: Node3D = $Interactables/Key
+@onready var pizza: Node3D = $Interactables/Pizza
+@onready var player_origin: XROrigin3D = $XROrigin3D
+@onready var game_label: Label3D = $XROrigin3D/GameHintLabel
+@onready var glow: Material = preload("res://glow.tres")
+var controller: XRController3D
+var target_car: Node3D
 
-const GLOW = preload("res://glow.tres")
 const HOVER_VEHICLE_SCRIPT = preload("res://hover_vehicle.gd")
+const SPIN_SPEED: float = 0.8
+
+enum Gamestate { NOT_PLAYING, PLAYING_GET_KEYS, PLAYING_GET_PIZZA, PLAYING_GUESS_DIRECTION, PLAYING_ENDING}
+var state: Gamestate = Gamestate.NOT_PLAYING
+
+@export var min_distance: float = 80.0
+
+# TODO: make the keys and pizza spin
 
 func _ready() -> void:
 	xr_interface = XRServer.find_interface("OpenXR")
@@ -19,16 +33,72 @@ func _ready() -> void:
 		print("OpenXR not initialised, please check if your headset is connected")
 	
 	# loops over ever vehicle and attaches script to connect signal
-	for vehicle in vehicles.find_children("*", "StaticBody3D", true, false):
+	# it is necessary to enable collision on a ui layer for the glow effect to happen
+	for vehicle in get_tree().get_nodes_in_group("cars"):
 		vehicle.set_script(HOVER_VEHICLE_SCRIPT)
 		vehicle.set_collision_layer_value(21, true)
 		vehicle.pointer_event.connect(_on_pointer_event)
+	
+	Events.game_started.connect(_start_game)
+	Events.hand_button_pressed.connect(_on_button_pressed)
+	key.picked_up.connect(_on_keys_picked_up)
+	pizza.picked_up.connect(_on_pizza_picked_up)
+
+func _process(delta: float) -> void:
+	key.get_child(0).rotate_y(SPIN_SPEED * delta)
+	pizza.get_child(0).rotate_y(SPIN_SPEED * delta)
+
+func _start_game() -> void:
+	print("game started")
+	game_label.text = "Game started. Get your keys from your car. Remember where your car is!"
+	target_car = get_tree().get_nodes_in_group("vehicles").pick_random()
+	key.global_position = target_car.global_position + Vector3.UP
+	state = Gamestate.PLAYING_GET_KEYS
+
+func _on_keys_picked_up(_pickable) -> void:
+	if state != Gamestate.PLAYING_GET_KEYS:
+		return
+	
+	print("keys picked up")
+	game_label.text = "Go get the pizza!"
+	
+	key.gravity_scale = 1.0
+	var distance := get_tree().get_nodes_in_group("pizza_spots").filter(
+		func(s): return s.global_position.distance_to(target_car.global_position) > min_distance
+	)
+	pizza.global_position = distance.pick_random().global_position
+	state = Gamestate.PLAYING_GET_PIZZA
+
+func _on_pizza_picked_up(_pickable) -> void:
+	if state != Gamestate.PLAYING_GET_PIZZA:
+		return
+	
+	print("pizza picked up")
+	game_label.text = "Now pull the right trigger in the direction your car is in"
+	state = Gamestate.PLAYING_GUESS_DIRECTION
+
+func _on_button_pressed(button: String) -> void:
+	if state != Gamestate.PLAYING_GUESS_DIRECTION or button != "trigger_click":
+		return
+	var player_guess := -controller.global_basis.z
+	var car_direction := target_car.global_position - controller.global_position
+	player_guess.y = 0.0
+	car_direction.y = 0.0
+	
+	_set_glow(target_car, glow)
+	state = Gamestate.PLAYING_ENDING # TODO: end glowing effect gracefully
+	_reset_game()
+
+func _reset_game() -> void:
+	pass
 
 func _on_pointer_event(event: XRToolsPointerEvent) -> void:
+	if state >= Gamestate.PLAYING_GET_PIZZA:
+		return # TODO: add button not triggered to this if
 	print("pointer pointed at " + str(event.target.get_parent()))
 	match event.event_type:
 		XRToolsPointerEvent.Type.ENTERED:
-			_set_glow(event.target, GLOW)
+			_set_glow(event.target, glow)
 		XRToolsPointerEvent.Type.EXITED:
 			_set_glow(event.target, null)
 
