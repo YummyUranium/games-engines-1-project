@@ -20,8 +20,6 @@ var state: Gamestate = Gamestate.NOT_PLAYING
 @export var min_distance: float = 80.0
 var arrow_target: Node3D
 
-# TODO: make the keys and pizza spin
-
 func _ready() -> void:
 	xr_interface = XRServer.find_interface("OpenXR")
 	
@@ -46,6 +44,7 @@ func _ready() -> void:
 	key.picked_up.connect(_on_keys_picked_up)
 	pizza.picked_up.connect(_on_pizza_picked_up)
 	pizza.hide()
+	key.show()
 	arrow.hide()
 	arrow_target = key
 
@@ -58,10 +57,14 @@ func _start_game() -> void:
 	print("game started")
 	game_label.text = "Game started. Get your keys from your car. Remember where your car is!"
 	
+	# if restarting game, resets glow on previous car before assigning new one
+	if target_car:
+		_set_glow(target_car, false)
 	target_car = get_tree().get_nodes_in_group("vehicles").pick_random()
 	key.global_position = target_car.global_position + Vector3(2, 2, 2)
 	print("key position = " + str(key.global_position))
 	
+	arrow_target = target_car
 	arrow.show()
 	
 	state = Gamestate.PLAYING_GET_KEYS
@@ -70,7 +73,9 @@ func _on_keys_picked_up(_pickable) -> void:
 	if state != Gamestate.PLAYING_GET_KEYS:
 		return
 	
-	print("keys picked up")
+	key.hide()
+	
+	print("keys picked up, getting pizza")
 	game_label.text = "Go get the pizza!"
 	
 	arrow_target = pizza
@@ -107,7 +112,7 @@ func _on_button_pressed(controller_transform: Transform3D) -> void:
 	else:
 		game_label.text = "You were off by %d degrees. Open the menu and try again!" % guess_error
 	
-	_set_glow(target_car, glow)
+	_set_glow(target_car, true)
 	state = Gamestate.PLAYING_ENDING
 	_reset_game()
 
@@ -117,16 +122,21 @@ func _reset_game() -> void:
 
 func _on_pointer_event(event: XRToolsPointerEvent) -> void:
 	if state >= Gamestate.PLAYING_GET_PIZZA:
-		return # TODO: add button not triggered to this if statement
+		return
 	print("pointer pointed at " + str(event.target.get_parent()))
 	match event.event_type:
 		XRToolsPointerEvent.Type.ENTERED:
-			_set_glow(event.target, glow)
+			_set_glow(event.target, true)
 		XRToolsPointerEvent.Type.EXITED:
-			_set_glow(event.target, null)
+			_set_glow(event.target, false)
 
-func _set_glow(vehicle: Node3D, glow_mat: Material) -> void:
+func _set_glow(vehicle: Node3D, glow_on: bool) -> void:
 	var nodes := vehicle.find_children("*", "MeshInstance3D", true, false)
-	for node in nodes:
-		# this sets the material to glow when the pointer enters the area, and stop glowing when it leaves
-		node.material_overlay = glow_mat
+	
+	if glow_on == true:
+		for node in nodes:
+			# this sets the material to glow when the pointer enters the area, and stop glowing when it leaves
+			node.material_overlay = glow
+	else:
+		for node in nodes:
+			node.material_overlay = null

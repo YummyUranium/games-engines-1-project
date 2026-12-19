@@ -9,5 +9,3 @@ func _ready() -> void:
 func _on_quit_button_pressed() -> void:
 	print("Quit button pressed")
 	get_tree().quit()
-
-# TODO: add music in future
