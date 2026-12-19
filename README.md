@@ -1,3 +1,36 @@
+# Project Title: Place in Space
+
+Name: Eoghan Ó Lorcáin
+
+Student Number: C23348296
+
+Video:
+
+[![YouTube](http://img.youtube.com/vi/J2kHSSFA4NU/0.jpg)](https://youtu.be/xieDJdGs60k)
+
+# Description of the project
+Place in Space is a fun game where you test your spatial awareness after moving around a space. 
+
+# Instructions for use
+Controllers must be used. Move around with the joysticks.
+
+# List of classes/assets in the project
+
+| Class/asset | Source |
+|-----------|-----------|
+| main.gd | Self written |
+| main.tscn | Self made |
+| Building, Vehicle and Pizza Models | From [Kenney](https://kenney.nl/) |
+| Roads | By [TheDuckCow](https://store.godotengine.org/asset/theduckcow/road-generator/) |
+
+# What I am most proud of in the assignment
+I've never finished a game before, so I'm proud that I've actually shipped something instead of getting distracted and moving on. It's a big step for me personally, to be able to say I've made a game.
+
+# What I learned
+I learned a lot, espcecially about developing for a virtual world. I learned how to manipulate node positions, transformations, and animate 3d and 2d nodes, and I learned how to use openxr and xrtools, both very useful technologies to get used to.
+
+# Proposal submitted earlier can go here:
+
 # Games Engines 1 Project Proposal
 
 Name: Eoghan Ó Lorcáin
