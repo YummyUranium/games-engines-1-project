@@ -19,6 +19,7 @@ var state: Gamestate = Gamestate.NOT_PLAYING
 
 @export var min_distance: float = 80.0
 var arrow_target: Node3D
+var rotating_pizza: bool
 
 func _ready() -> void:
 	xr_interface = XRServer.find_interface("OpenXR")
@@ -42,6 +43,7 @@ func _ready() -> void:
 	Events.game_started.connect(_start_game)
 	Events.right_hand_button_pressed.connect(_on_button_pressed)
 	key.picked_up.connect(_on_keys_picked_up)
+	rotating_pizza = true
 	pizza.picked_up.connect(_on_pizza_picked_up)
 	pizza.hide()
 	key.show()
@@ -50,7 +52,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	key.get_child(0).rotate_y(SPIN_SPEED * delta)
-	pizza.get_child(0).rotate_y(SPIN_SPEED * delta)
+	if rotating_pizza:
+		pizza.get_child(0).rotate_y(SPIN_SPEED * delta)
 	arrow.look_at(arrow_target.global_position)
 
 func _start_game() -> void:
@@ -64,8 +67,9 @@ func _start_game() -> void:
 	key.global_position = target_car.global_position + Vector3(2, 2, 2)
 	print("key position = " + str(key.global_position))
 	
-	arrow_target = target_car
+	arrow_target = key
 	arrow.show()
+	key.show()
 	
 	state = Gamestate.PLAYING_GET_KEYS
 
@@ -95,6 +99,7 @@ func _on_pizza_picked_up(_pickable) -> void:
 	print("pizza picked up")
 	game_label.text = "Now pull the right trigger in the direction your car is in"
 	
+	rotating_pizza = false
 	arrow.hide()
 	state = Gamestate.PLAYING_GUESS_DIRECTION
 
@@ -113,12 +118,7 @@ func _on_button_pressed(controller_transform: Transform3D) -> void:
 		game_label.text = "You were off by %d degrees. Open the menu and try again!" % guess_error
 	
 	_set_glow(target_car, true)
-	state = Gamestate.PLAYING_ENDING
-	_reset_game()
-
-func _reset_game() -> void:
-	pass
-
+	state = Gamestate.NOT_PLAYING
 
 func _on_pointer_event(event: XRToolsPointerEvent) -> void:
 	if state >= Gamestate.PLAYING_GET_PIZZA:
