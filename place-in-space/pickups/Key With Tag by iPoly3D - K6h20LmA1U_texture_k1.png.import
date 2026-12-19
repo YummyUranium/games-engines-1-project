@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://btyenu4jnjubs"
 path.s3tc="res://.godot/imported/Key With Tag by iPoly3D - K6h20LmA1U_texture_k1.png-2ad48e10009b912a51621844a544ad6f.s3tc.ctex"
+path.etc2="res://.godot/imported/Key With Tag by iPoly3D - K6h20LmA1U_texture_k1.png-2ad48e10009b912a51621844a544ad6f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://pickups/Key With Tag by iPoly3D - K6h20LmA1U_texture_k1.png"
-dest_files=["res://.godot/imported/Key With Tag by iPoly3D - K6h20LmA1U_texture_k1.png-2ad48e10009b912a51621844a544ad6f.s3tc.ctex"]
+dest_files=["res://.godot/imported/Key With Tag by iPoly3D - K6h20LmA1U_texture_k1.png-2ad48e10009b912a51621844a544ad6f.s3tc.ctex", "res://.godot/imported/Key With Tag by iPoly3D - K6h20LmA1U_texture_k1.png-2ad48e10009b912a51621844a544ad6f.etc2.ctex"]
 
 [params]
 

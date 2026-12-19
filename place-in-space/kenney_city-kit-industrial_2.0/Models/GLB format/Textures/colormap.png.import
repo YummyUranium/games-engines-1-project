@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bc4jpqcsv6n8o"
 path.s3tc="res://.godot/imported/colormap.png-752e2368f18194b354af92d689343360.s3tc.ctex"
+path.etc2="res://.godot/imported/colormap.png-752e2368f18194b354af92d689343360.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://kenney_city-kit-industrial_2.0/Models/GLB format/Textures/colormap.png"
-dest_files=["res://.godot/imported/colormap.png-752e2368f18194b354af92d689343360.s3tc.ctex"]
+dest_files=["res://.godot/imported/colormap.png-752e2368f18194b354af92d689343360.s3tc.ctex", "res://.godot/imported/colormap.png-752e2368f18194b354af92d689343360.etc2.ctex"]
 
 [params]
 
