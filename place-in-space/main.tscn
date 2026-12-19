@@ -195,6 +195,15 @@ transform = Transform3D(-9.985678, 0, -0.5350244, 0, 10.000001, 0, 0.5350244, 0,
 transform = Transform3D(1.0000001, 0, 7.4505806e-08, 0, 1, 0, -7.4505806e-08, 0, 1.0000001, -0.41738772, 0.4500848, 0.62359184)
 shape = SubResource("BoxShape3D_ryguw")
 
+[node name="building-o4" parent="Content/Buildings" unique_id=1096812218 instance=ExtResource("3_lquwl")]
+transform = Transform3D(-9.176255, 0, -3.9744647, 0, 10.000001, 0, 3.9744647, 0, -9.176255, -80.78703, -3.874302e-06, 30.77114)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Content/Buildings/building-o4" unique_id=1333798419]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Content/Buildings/building-o4/StaticBody3D" unique_id=1515043098]
+transform = Transform3D(1.0000001, 0, 7.4505806e-08, 0, 1, 0, -7.4505806e-08, 0, 1.0000001, -0.41738772, 0.4500848, 0.62359184)
+shape = SubResource("BoxShape3D_ryguw")
+
 [node name="building-g2" parent="Content/Buildings" unique_id=1029822440 instance=ExtResource("4_7mycd")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -84.84165, -9.536743e-07, -26.692795)
 
@@ -303,6 +312,15 @@ transform = Transform3D(-9.161315, 0, -4.0087757, 0, 9.999999, 0, 4.0087757, 0, 
 transform = Transform3D(0.9999999, 0, 6.7055225e-06, 0, 0.999996, 0, -6.7055225e-06, 0, 0.9999999, -0.44307756, 0.4907522, 0.27989626)
 shape = SubResource("BoxShape3D_0cbny")
 
+[node name="building-j3" parent="Content/Buildings" unique_id=463816597 instance=ExtResource("29_qnost")]
+transform = Transform3D(-9.980376, 0, -0.62612104, 0, 9.999998, 0, 0.62612104, 0, -9.980376, -91.34945, 6.857171e-09, 0.34375715)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Content/Buildings/building-j3" unique_id=758014786]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Content/Buildings/building-j3/StaticBody3D" unique_id=280049225]
+transform = Transform3D(0.9999999, 0, 6.7055225e-06, 0, 0.999996, 0, -6.7055225e-06, 0, 0.9999999, -0.44307756, 0.4907522, 0.27989626)
+shape = SubResource("BoxShape3D_0cbny")
+
 [node name="building-k2" parent="Content/Buildings" unique_id=11688414 instance=ExtResource("30_wnkbs")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -40.864216, 6.857171e-09, -55.28483)
 
@@ -395,7 +413,7 @@ shape = SubResource("BoxShape3D_ruth0")
 
 [node name="Vehicles" type="Node3D" parent="Content" unique_id=1681288802]
 
-[node name="truck" parent="Content/Vehicles" unique_id=2089559650 groups=["pizza_spots", "vehicles"] instance=ExtResource("5_272bh")]
+[node name="truck" parent="Content/Vehicles" unique_id=2089559650 groups=["vehicles"] instance=ExtResource("5_272bh")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -72.87954, 3.8146973e-06, -4.5739975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Content/Vehicles/truck" unique_id=1964751615]
@@ -522,7 +540,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.536743e-07, 0.8371506, -0.
 shape = SubResource("BoxShape3D_e71vb")
 
 [node name="suv-luxury" parent="Content/Vehicles" unique_id=2137916564 groups=["vehicles"] instance=ExtResource("16_lswn8")]
-transform = Transform3D(0.058311693, 0, 1.9991498, 0, 2, 0, -1.9991498, 0, 0.058311693, -42.605125, 3.8146973e-06, 25.324467)
+transform = Transform3D(0.058311693, 0, 1.9991498, 0, 2, 0, -1.9991498, 0, 0.058311693, -56.359444, 3.8146973e-06, 23.987236)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Content/Vehicles/suv-luxury" unique_id=525327515]
 
@@ -869,10 +887,33 @@ lanes = Array[int]([2, 4, 4, 2])
 next_mag = 3.31814
 prior_pt_init = NodePath("../RP_001")
 
+[node name="Marker3D" type="Marker3D" parent="Content" unique_id=1810786351 groups=["pizza_spots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.504364, 2.4415278, 3.0313454)
+
+[node name="Marker3D2" type="Marker3D" parent="Content" unique_id=1950248770 groups=["pizza_spots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.09099, 2.4415278, -61.44812)
+
+[node name="Marker3D3" type="Marker3D" parent="Content" unique_id=136235843 groups=["pizza_spots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.23841, 2.4415278, -53.615402)
+
+[node name="Marker3D4" type="Marker3D" parent="Content" unique_id=178736803 groups=["pizza_spots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.504578, 2.4415278, 56.71398)
+
+[node name="Marker3D5" type="Marker3D" parent="Content" unique_id=23195119 groups=["pizza_spots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.094696, 2.4415278, 56.2664)
+
+[node name="Marker3D6" type="Marker3D" parent="Content" unique_id=1762549820 groups=["pizza_spots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.091194, 2.4415278, -17.808704)
+
+[node name="Marker3D7" type="Marker3D" parent="Content" unique_id=1329064415 groups=["pizza_spots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.69398, 2.4415278, 45.748188)
+
 [node name="Interactables" type="Node3D" parent="." unique_id=1688895510]
 
 [node name="Key" type="RigidBody3D" parent="Interactables" unique_id=1279889414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.891264, 2.8744106, -10.539581)
+collision_layer = 5
+collision_mask = 5
 gravity_scale = 0.0
 lock_rotation = true
 linear_damp = 3.0
@@ -889,6 +930,8 @@ shape = SubResource("BoxShape3D_g8nr5")
 
 [node name="Pizza" type="RigidBody3D" parent="Interactables" unique_id=1326873556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.706081, 2.2905188, -10.965018)
+collision_layer = 5
+collision_mask = 5
 gravity_scale = 0.0
 lock_rotation = true
 linear_damp = 3.0
@@ -929,10 +972,10 @@ autowrap_mode = 3
 width = 200.0
 
 [node name="GuideArrow" type="Node3D" parent="XROrigin3D" unique_id=131343393]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 1.0117207, -0.9162656)
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.31475925, 0.8008237, -1.0045896)
 
 [node name="arrow-rounded2" parent="XROrigin3D/GuideArrow" unique_id=1427161013 instance=ExtResource("44_gngh3")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6788262, -0.7941351, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=333011915]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)

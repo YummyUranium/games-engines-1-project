@@ -42,10 +42,11 @@ func _ready() -> void:
 		vehicle.pointer_event.connect(_on_pointer_event)
 	
 	Events.game_started.connect(_start_game)
-	Events.hand_button_pressed.connect(_on_button_pressed)
+	Events.right_hand_button_pressed.connect(_on_button_pressed)
 	key.picked_up.connect(_on_keys_picked_up)
 	pizza.picked_up.connect(_on_pizza_picked_up)
-	arrow.visible = false
+	pizza.hide()
+	arrow.hide()
 	arrow_target = key
 
 func _process(delta: float) -> void:
@@ -58,10 +59,10 @@ func _start_game() -> void:
 	game_label.text = "Game started. Get your keys from your car. Remember where your car is!"
 	
 	target_car = get_tree().get_nodes_in_group("vehicles").pick_random()
-	key.global_position = target_car.global_position + Vector3(2, 1, 2)
+	key.global_position = target_car.global_position + Vector3(2, 2, 2)
 	print("key position = " + str(key.global_position))
 	
-	arrow.visible = true
+	arrow.show()
 	
 	state = Gamestate.PLAYING_GET_KEYS
 
@@ -74,11 +75,11 @@ func _on_keys_picked_up(_pickable) -> void:
 	
 	arrow_target = pizza
 	
-	key.gravity_scale = 1.0
 	var distance := get_tree().get_nodes_in_group("pizza_spots").filter(
 		func(s): return s.global_position.distance_to(target_car.global_position) > min_distance
 	)
 	pizza.global_position = distance.pick_random().global_position
+	pizza.show()
 	state = Gamestate.PLAYING_GET_PIZZA
 
 func _on_pizza_picked_up(_pickable) -> void:
@@ -88,16 +89,18 @@ func _on_pizza_picked_up(_pickable) -> void:
 	print("pizza picked up")
 	game_label.text = "Now pull the right trigger in the direction your car is in"
 	
-	arrow.visible = false
+	arrow.hide()
 	state = Gamestate.PLAYING_GUESS_DIRECTION
 
-func _on_button_pressed(button: String) -> void:
-	if state != Gamestate.PLAYING_GUESS_DIRECTION or button != "trigger_click":
+func _on_button_pressed(controller_transform: Transform3D) -> void:
+	if state != Gamestate.PLAYING_GUESS_DIRECTION:
 		return
-	var player_guess := -controller.global_basis.z
-	var car_direction := target_car.global_position - controller.global_position
+	var player_guess := -controller_transform.basis.z
+	var car_direction := target_car.global_position - controller_transform.origin
 	player_guess.y = 0.0
 	car_direction.y = 0.0
+	
+	game_label.text = "You were off by %d degrees" % int(rad_to_deg(player_guess.angle_to(car_direction)))
 	
 	_set_glow(target_car, glow)
 	state = Gamestate.PLAYING_ENDING # TODO: end game gracefully
@@ -106,9 +109,10 @@ func _on_button_pressed(button: String) -> void:
 func _reset_game() -> void:
 	pass
 
+
 func _on_pointer_event(event: XRToolsPointerEvent) -> void:
 	if state >= Gamestate.PLAYING_GET_PIZZA:
-		return # TODO: add button not triggered to this if
+		return # TODO: add button not triggered to this if statement
 	print("pointer pointed at " + str(event.target.get_parent()))
 	match event.event_type:
 		XRToolsPointerEvent.Type.ENTERED:
@@ -117,8 +121,7 @@ func _on_pointer_event(event: XRToolsPointerEvent) -> void:
 			_set_glow(event.target, null)
 
 func _set_glow(vehicle: Node3D, glow_mat: Material) -> void:
-	var root := vehicle.get_parent()
-	var nodes := root.find_children("*", "MeshInstance3D", true, false)
+	var nodes := vehicle.find_children("*", "MeshInstance3D", true, false)
 	for node in nodes:
 		# this sets the material to glow when the pointer enters the area, and stop glowing when it leaves
 		node.material_overlay = glow_mat

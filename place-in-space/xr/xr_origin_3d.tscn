@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://16hbiyk621k6" path="res://menu/game_menu.tscn" id="5_5ixv4"]
 [ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="6_5fdrb"]
 [ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="6_a8ukf"]
+[ext_resource type="Script" uid="uid://b18kkstg643yw" path="res://addons/godot-xr-tools/functions/function_pickup.gd" id="11_ooo6w"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ooo6w"]
 render_priority = 1
@@ -59,7 +60,12 @@ tracker = &"left_hand"
 [node name="LeftHand" parent="LeftHand" unique_id=1086958014 instance=ExtResource("2_m43ut")]
 
 [node name="MovementDirect" parent="LeftHand" unique_id=54531157 instance=ExtResource("3_56s3g")]
+max_speed = 5.0
 strafe = true
+
+[node name="XRToolsFunctionPickup" type="Node3D" parent="LeftHand" unique_id=2043324516]
+script = ExtResource("11_ooo6w")
+metadata/_custom_type_script = "uid://b18kkstg643yw"
 
 [node name="RightHand" type="XRController3D" parent="." unique_id=761612537 groups=["player_hand"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5354395, 0.1)
@@ -77,6 +83,10 @@ laser_material = SubResource("StandardMaterial3D_ooo6w")
 laser_hit_material = SubResource("StandardMaterial3D_t1kp8")
 target_radius = 0.1
 collide_with_areas = true
+
+[node name="XRToolsFunctionPickup" type="Node3D" parent="RightHand" unique_id=1133802381]
+script = ExtResource("11_ooo6w")
+metadata/_custom_type_script = "uid://b18kkstg643yw"
 
 [node name="PlayerBody" parent="." unique_id=1169094265 instance=ExtResource("6_a8ukf")]
 

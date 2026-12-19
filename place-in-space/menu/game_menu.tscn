@@ -83,5 +83,4 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 100
 text = "Quit"
 
-[connection signal="pressed" from="Control/ColorRect/MarginContainer/VBoxContainer/StartButton" to="Control" method="_on_start_button_pressed"]
 [connection signal="pressed" from="Control/ColorRect/MarginContainer/VBoxContainer/QuitButton" to="Control" method="_on_quit_button_pressed"]
