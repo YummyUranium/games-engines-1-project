@@ -83,6 +83,7 @@ func _on_keys_picked_up(_pickable) -> void:
 	state = Gamestate.PLAYING_GET_PIZZA
 
 func _on_pizza_picked_up(_pickable) -> void:
+	
 	if state != Gamestate.PLAYING_GET_PIZZA:
 		return
 	
@@ -99,11 +100,15 @@ func _on_button_pressed(controller_transform: Transform3D) -> void:
 	var car_direction := target_car.global_position - controller_transform.origin
 	player_guess.y = 0.0
 	car_direction.y = 0.0
+	var guess_error: int = int(rad_to_deg(player_guess.angle_to(car_direction)))
 	
-	game_label.text = "You were off by %d degrees" % int(rad_to_deg(player_guess.angle_to(car_direction)))
+	if guess_error == 0:
+		game_label.text = "You guessed perfectly! Congrats. Open the menu and start again!"
+	else:
+		game_label.text = "You were off by %d degrees. Open the menu and try again!" % guess_error
 	
 	_set_glow(target_car, glow)
-	state = Gamestate.PLAYING_ENDING # TODO: end game gracefully
+	state = Gamestate.PLAYING_ENDING
 	_reset_game()
 
 func _reset_game() -> void:
