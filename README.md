@@ -14,6 +14,9 @@ Place in Space is a fun game where you test your spatial awareness after moving 
 # Instructions for use
 Controllers must be used. Move around with the joysticks.
 
+# How it works
+The player is prompted to open the menu to click the start game button. They are then directed to a car with a key beside it. Once the key has been picked up, they are then told to go to a pizza in one of several random spots in the world. After interacting with the pizza, they then have to guess exactly what direction their car is. If they were off, they are told by how many degrees and prompted to try again.
+
 # List of classes/assets in the project
 
 | Class/asset | Source |
